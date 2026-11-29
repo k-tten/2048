@@ -1,0 +1,27 @@
+{
+    "name": "2048",
+    "description": "2048",
+    "version": "0.0.0",
+    "private": true,
+    "main": "",
+    "scripts": {
+        "watch": "esbuild src/index.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --outfile=dist/index.js --watch",
+        "build": "esbuild src/index.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --minify --outfile=dist/index.js"
+    },
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/k-tten/2048.git"
+    },
+    "keywords": [],
+    "author": "k-tten <k-tten@tamu.edu>",
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/k-tten/2048/issues"
+    },
+    "homepage": "https://github.com/k-tten/2048#readme",
+    "devDependencies": {
+        "esbuild": "0.28.2",
+        "typescript": "^7.0.2"
+    }
+}

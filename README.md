@@ -4,7 +4,9 @@ A browser-playable 2048 game with a deterministic, seeded WebAssembly environmen
 
 ## Play
 
-Run `wasm-pack build --target web` from `src/wasm`, then run `npm run build`. The game is controlled with the arrow keys or WASD; the on-screen controls are available on touch devices.
+Run `npm run build`; the app is a self-training agent (player input is disabled for now). A Web Worker (`src/worker.ts`) trains an n-tuple network with TD(0) afterstate learning on 8 games at once, all sharing one network. The UI shows one game at a time (pick which in the "Watching" menu) plus training stats. The network and stats are saved to IndexedDB every minute and when the tab is hidden, so progress survives a refresh; "Reset training" erases it.
+
+The WebAssembly environment below is not used by the UI; build it with `wasm-pack build --target web` from `src/wasm` if you need it.
 
 ## Reinforcement-learning API
 

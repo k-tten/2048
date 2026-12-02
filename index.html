@@ -48,18 +48,26 @@
             </header>
 
             <div class="game-toolbar">
-                <p id="status" role="status" aria-live="polite">Use arrow keys or WASD to move.</p>
-                <button id="new-game" type="button">New game</button>
+                <p id="status" role="status" aria-live="polite">Loading the agent…</p>
+                <button id="reset-training" type="button">Reset training</button>
             </div>
 
             <div id="board" class="board" role="grid" aria-label="2048 game board"></div>
-            <div class="direction-controls" aria-label="Move tiles">
-                <button type="button" data-action="0" aria-label="Move up">↑</button>
-                <button type="button" data-action="3" aria-label="Move left">←</button>
-                <button type="button" data-action="2" aria-label="Move down">↓</button>
-                <button type="button" data-action="1" aria-label="Move right">→</button>
-            </div>
-            <p class="help">Use the arrow keys, WASD, or the buttons above.</p>
+
+            <section class="training" aria-label="Training progress">
+                <label class="thread-picker">
+                    Watching
+                    <select id="thread"></select>
+                </label>
+                <dl class="stats">
+                    <div><dt>Games played</dt><dd id="stat-episodes">0</dd></div>
+                    <div><dt>Moves learned</dt><dd id="stat-moves">0</dd></div>
+                    <div><dt>Avg score (last 100)</dt><dd id="stat-average">0</dd></div>
+                    <div><dt>Best tile</dt><dd id="stat-best-tile">0</dd></div>
+                </dl>
+                <svg id="chart" viewBox="0 0 200 50" preserveAspectRatio="none" role="img" aria-label="Average score per 100 games"></svg>
+            </section>
+            <p class="help">Player input is disabled while the agent trains in the background. Progress is saved in this browser.</p>
         </main>
     </body>
 </html>

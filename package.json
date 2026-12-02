@@ -5,8 +5,8 @@
     "private": true,
     "main": "",
     "scripts": {
-        "watch": "esbuild src/index.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --outfile=dist/index.js --watch",
-        "build": "esbuild src/index.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --minify --outfile=dist/index.js"
+        "watch": "        esbuild src/index.ts src/worker.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --outdir=dist --watch",
+                "build": "esbuild src/index.ts src/worker.ts --tree-shaking=true --format=esm --target=esnext --bundle --sourcemap --minify --outdir=dist"
     },
     "type": "module",
     "repository": {
